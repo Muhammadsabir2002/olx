@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLEX - Online Shopping Pakistan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-inter">
+
+    <div class="bg-olex-dark text-white text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1">
+                    <iconify-icon icon="lucide:truck" width="14"></iconify-icon>
+                    Free Delivery Over Rs. 2,500
+                </span>
+                <span class="hidden sm:flex items-center gap-1">
+                    <iconify-icon icon="lucide:rotate-ccw" width="14"></iconify-icon>
+                    Easy Returns
+                </span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1">
+                    <iconify-icon icon="lucide:phone" width="14"></iconify-icon>
+                    0333-3782002
+                </span>
+                <span class="hidden sm:flex items-center gap-1">
+                    <iconify-icon icon="lucide:shield-check" width="14"></iconify-icon>
+                    100% Original
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+
+                <a href="#" onclick="showPage('home')" class="flex items-center gap-2">
+                    <div class="bg-olex-accent text-white font-black text-2xl px-3 py-1 rounded-lg tracking-tighter">OLEX</div>
+                </a>
+
+                <div class="hidden md:flex flex-1 max-w-xl mx-8">
+                    <div class="relative w-full">
+                        <input type="text" placeholder="Search products..." class="w-full pl-4 pr-12 py-2.5 border-2 border-olex-border rounded-full text-sm focus:outline-none focus:border-olex-accent transition-colors" id="searchInput" oninput="filterProducts()">
+                        <button class="absolute right-1 top-1 bg-olex-accent text-white rounded-full p-2 hover:bg-olex-accentHover transition-colors">
+                            <iconify-icon icon="lucide:search" width="16"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hidden lg:flex items-center gap-6">
+                    <a href="#" onclick="showPage('home')" class="nav-link relative text-sm font-medium text-olex-text hover:text-olex-accent transition-colors">Home</a>
+                    <a href="#products" onclick="showPage('home')" class="nav-link relative text-sm font-medium text-olex-text hover:text-olex-accent transition-colors">Products</a>
+                    <a href="#" onclick="showPage('contact')" class="nav-link relative text-sm font-medium text-olex-text hover:text-olex-accent transition-colors">Contact</a>
+                    <a href="#" onclick="showPage('about')" class="nav-link relative text-sm font-medium text-olex-text hover:text-olex-accent transition-colors">About</a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button class="md:hidden p-2 text-olex-text hover:text-olex-accent" onclick="toggleSearch()">
+                        <iconify-icon icon="lucide:search" width="22"></iconify-icon>
+                    </button>
+                    <button class="relative p-2 text-olex-text hover:text-olex-accent" onclick="showPage('cart')">
+                        <iconify-icon icon="lucide:shopping-bag" width="22"></iconify-icon>
+                        <span id="cartCount" class="absolute -top-1 -right-1 bg-olex-accent text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center pulse-badge">0</span>
+                    </button>
+                    <button class="lg:hidden p-2 text-olex-text hover:text-olex-accent" onclick="toggleMobileMenu()">
+                        <iconify-icon icon="lucide:menu" width="24" id="menuIcon"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+
+            <div id="mobileSearch" class="hidden pb-3 md:hidden">
+                <div class="relative w-full">
+                    <input type="text" placeholder="Search products..." class="w-full pl-4 pr-12 py-2.5 border-2 border-olex-border rounded-full text-sm focus:outline-none focus:border-olex-accent" oninput="filterProducts()">
+                    <button class="absolute right-1 top-1 bg-olex-accent text-white rounded-full p-2">
+                        <iconify-icon icon="lucide:search" width="16"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-olex-border mobile-menu">
+            <div class="px-4 py-3 space-y-1">
+                <a href="#" onclick="showPage('home'); toggleMobileMenu();" class="block px-4 py-3 text-sm font-medium text-olex-text hover:bg-olex-light rounded-lg transition-colors">
+                    <iconify-icon icon="lucide:home" width="18" class="mr-2 align-middle"></iconify-icon>Home
+                </a>
+                <a href="#products" onclick="showPage('home'); toggleMobileMenu();" class="block px-4 py-3 text-sm font-medium text-olex-text hover:bg-olex-light rounded-lg transition-colors">
+                    <iconify-icon icon="lucide:grid-3x3" width="18" class="mr-2 align-middle"></iconify-icon>Products
+                </a>
+                <a href="#" onclick="showPage('contact'); toggleMobileMenu();" class="block px-4 py-3 text-sm font-medium text-olex-text hover:bg-olex-light rounded-lg transition-colors">
+                    <iconify-icon icon="lucide:phone" width="18" class="mr-2 align-middle"></iconify-icon>Contact
+                </a>
+                <a href="#" onclick="showPage('about'); toggleMobileMenu();" class="block px-4 py-3 text-sm font-medium text-olex-text hover:bg-olex-light rounded-lg transition-colors">
+                    <iconify-icon icon="lucide:info" width="18" class="mr-2 align-middle"></iconify-icon>About
+                </a>
+                <div class="pt-2 border-t border-olex-border">
+                    <a href="tel:03333782002" class="block px-4 py-3 text-sm font-bold text-olex-accent hover:bg-olex-light rounded-lg transition-colors">
+                        <iconify-icon icon="lucide:phone-call" width="18" class="mr-2 align-middle"></iconify-icon>Call: 0333-3782002
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="mainContent">
+
+        <div id="page-home">
+
+            <section class="relative overflow-hidden bg-olex-dark">
+                <div id="heroSlider" class="relative h-[300px] sm:h-[400px] md:h-[480px]">
+                    <div class="hero-slide absolute inset-0 bg-gradient-to-r from-olex-dark via-olex-darker to-olex-dark flex items-center opacity-100" data-slide="0">
+                        <div class="max-w-7xl mx-auto px-4 w-full flex flex-col md:flex-row items-center">
+                            <div class="text-white md:w-1/2 z-10">
+                                <span class="inline-block bg-olex-accent text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-wider">Mega Sale Live</span>
+                                <h1 class="text-3xl sm:text-4xl md:text-6xl font-black leading-tight mb-4">UP TO <span class="text-olex-accent">70% OFF</span></h1>
+                                <p class="text-gray-300 text-sm sm:text-base mb-6 max-w-md">Premium quality products at unbeatable prices. Shop now and save big on your favorite items!</p>
+                                <a href="#products" class="inline-flex items-center gap-2 bg-olex-accent hover:bg-olex-accentHover text-white font-semibold px-8 py-3 rounded-full transition-all hover:shadow-lg hover:shadow-olex-accent/30">
+                                    Shop Now <iconify-icon icon="lucide:arrow-right" width="18"></iconify-icon>
+                                </a>
+                            </div>
+                            <div class="md:w-1/2 hidden md:flex justify-center">
+                                <img src="https://picsum.photos/seed/olex-hero1/500/400.jpg" class="rounded-2xl shadow-2xl max-h-[350px] object-cover" alt="Sale">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-slide absolute inset-0 bg-gradient-to-r from-[#2d1b69] via-[#1a1a2e] to-[#2d1b69] flex items-center opacity-0" data-slide="1">
+                        <div class="max-w-7xl mx-auto px-4 w-full flex flex-col md:flex-row items-center">
+                            <div class="text-white md:w-1/2 z-10">
+                                <span class="inline-block bg-olex-green text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-wider">New Arrivals</span>
+                                <h1 class="text-3xl sm:text-4xl md:text-6xl font-black leading-tight mb-4">LATEST <span class="text-olex-orange">COLLECTION</span></h1>
+                                <p class="text-gray-300 text-sm sm:text-base mb-6 max-w-md">Explore our newest arrivals. Trendy styles, premium quality, fast delivery across Pakistan.</p>
+                                <a href="#products" class="inline-flex items-center gap-2 bg-olex-green hover:bg-green-700 text-white font-semibold px-8 py-3 rounded-full transition-all hover:shadow-lg">
+                                    Explore <iconify-icon icon="lucide:arrow-right" width="18"></iconify-icon>
+                                </a>
+                            </div>
+                            <div class="md:w-1/2 hidden md:flex justify-center">
+                                <img src="https://picsum.photos/seed/olex-hero2/500/400.jpg" class="rounded-2xl shadow-2xl max-h-[350px] object-cover" alt="New">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-slide absolute inset-0 bg-gradient-to-r from-[#1a1a2e] via-[#0f3460] to-[#1a1a2e] flex items-center opacity-0" data-slide="2">
+                        <div class="max-w-7xl mx-auto px-4 w-full flex flex-col md:flex-row items-center">
+                            <div class="text-white md:w-1/2 z-10">
+                                <span class="inline-block bg-olex-orange text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-wider text-black">Limited Time</span>
+                                <h1 class="text-3xl sm:text-4xl md:text-6xl font-black leading-tight mb-4">FLASH <span class="text-olex-orange">DEALS</span></h1>
+                                <p class="text-gray-300 text-sm sm:text-base mb-6 max-w-md">Hurry up! These deals won't last long. Grab your favorites before they're gone!</p>
+                                <a href="#products" class="inline-flex items-center gap-2 bg-olex-orange hover:bg-yellow-600 text-black font-semibold px-8 py-3 rounded-full transition-all hover:shadow-lg">
+                                    Grab Deals <iconify-icon icon="lucide:zap" width="18"></iconify-icon>
+                                </a>
+                            </div>
+                            <div class="md:w-1/2 hidden md:flex justify-center">
+                                <img src="https://picsum.photos/seed/olex-hero3/500/400.jpg" class="rounded-2xl shadow-2xl max-h-[350px] object-cover" alt="Flash">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+                    <button class="slider-dot w-3 h-3 rounded-full bg-white transition-all" data-dot="0" onclick="goToSlide(0)"></button>
+                    <button class="slider-dot w-3 h-3 rounded-full bg-white/40 transition-all" data-dot="1" onclick="goToSlide(1)"></button>
+                    <button class="slider-dot w-3 h-3 rounded-full bg-white/40 transition-all" data-dot="2" onclick="goToSlide(2)"></button>
+                </div>
+            </section>
+
+            <section class="bg-white py-6 border-b border-olex-border">
+                <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-olex-accent/10 p-3 rounded-xl">
+                            <iconify-icon icon="lucide:truck" width="24" class="text-olex-accent"></iconify-icon>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-olex-text">Free Delivery</p>
+                            <p class="text-xs text-olex-muted">Over Rs. 2,500</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-olex-green/10 p-3 rounded-xl">
+                            <iconify-icon icon="lucide:shield-check" width="24" class="text-olex-green"></iconify-icon>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-olex-text">100% Original</p>
+                            <p class="text-xs text-olex-muted">Guaranteed</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-olex-orange/10 p-3 rounded-xl">
+                            <iconify-icon icon="lucide:rotate-ccw" width="24" class="text-olex-orange"></iconify-icon>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-olex-text">Easy Returns</p>
+                            <p class="text-xs text-olex-muted">7 Days Policy</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-blue-500/10 p-3 rounded-xl">
+                            <iconify-icon icon="lucide:headphones" width="24" class="text-blue-500"></iconify-icon>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-olex-text">24/7 Support</p>
+                            <p class="text-xs text-olex-muted">Always Here</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-10 bg-olex-light">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl sm:text-2xl font-bold text-olex-text">Shop By Category</h2>
+                        <a href="#products" class="text-sm text-olex-accent font-semibold hover:underline">View All →</a>
+                    </div>
+                    <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 sm:gap-4">
+                        <button onclick="filterByCategory('tshirts')" class="category-card bg-white rounded-2xl p-4 flex flex-col items-center gap-2 transition-all duration-300 hover:bg-olex-accent group cursor-pointer">
+                            <iconify-icon icon="lucide:shirt" width="28" class="text-olex-accent group-hover:text-white transition-colors"></iconify-icon>
+                            <span class="text-xs font-semibold text-olex-text group-hover:text-white transition-colors">T-Shirts</span>
+                        </button>
+                        <button onclick="filterByCategory('shoes')" class="category-card bg-white rounded-2xl p-4 flex flex-col items-center gap-2 transition-all duration-300 hover:bg-olex-accent group cursor-pointer">
+                            <iconify-icon icon="lucide:footprints" width="28" class="text-olex-accent group-hover:text-white transition-colors"></iconify-icon>
+                            <span class="text-xs font-semibold text-olex-text group-hover:text-white transition-colors">Shoes</span>
+                        </button>
+                        <button onclick="filterByCategory('watches')" class="category-card bg-white rounded-2xl p-4 flex flex-col items-center gap-2 transition-all duration-300 hover:bg-olex-accent group cursor-pointer">
+                            <iconify-icon icon="lucide:watch" width="28" class="text-olex-accent group-hover:text-white transition-colors"></iconify-icon>
+                            <span class="text-xs font-semibold text-olex-text group-hover:text-white transition-colors">Watches</span>
+                        </button>
+                        <button onclick="filterByCategory('bags')" class="category-card bg-white rounded-2xl p-4 flex flex-col items-center gap-2 transition-all duration-300 hover:bg-olex-accent group cursor-pointer">
+                            <iconify-icon icon="lucide:briefcase" width="28" class="text-olex-accent group-hover:text-white transition-colors"></iconify-icon>
+                            <span class="text-xs font-semibold text-olex-text group-hover:text-white transition-colors">Bags</span>
+                        </button>
+                        <button onclick="filterByCategory('perfumes')" class="category-card bg-white rounded-2xl p-4 flex flex-col items-center gap-2 transition-all duration-300 hover:bg-olex-accent group cursor-pointer">
+                            <iconify-icon icon="lucide:flask-conical" width="28" class="text-olex-accent group-hover:text-white transition-colors"></iconify-icon>
+                            <span class="text-xs font-semibold text-olex-text group-hover:text-white transition-colors">Perfumes</span>
+                        </button>
+                        <button onclick="filterByCategory('all')" class="category-card bg-white rounded-2xl p-4 flex flex-col items-center gap-2 transition-all duration-300 hover:bg-olex-accent group cursor-pointer">
+                            <iconify-icon icon="lucide:layout-grid" width="28" class="text-olex-accent group-hover:text-white transition-colors"></iconify-icon>
+                            <span class="text-xs font-semibold text-olex-text group-hover:text-white transition-colors">All Items</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-10 bg-white" id="products">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-olex-text">All Products</h2>
+                            <p class="text-sm text-olex-muted mt-1" id="productCount">Showing 20 products</p>
+                        </div>
+                        <select id="sortSelect" onchange="sortProducts()" class="text-sm border border-olex-border rounded-lg px-3 py-2 focus:outline-none focus:border-olex-accent bg-white">
+                            <option value="default">Sort By: Default</option>
+                            <option value="low-high">Price: Low to High</option>
+                            <option value="high-low">Price: High to Low</option>
+                            <option value="discount">Highest Discount</option>
+                        </select>
+                    </div>
+                    <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
+
+                    </div>
+                    <div id="noResults" class="hidden text-center py-16">
+                        <iconify-icon icon="lucide:search-x" width="64" class="text-olex-muted mx-auto mb-4"></iconify-icon>
+                        <p class="text-lg font-semibold text-olex-text">No products found</p>
+                        <p class="text-sm text-olex-muted mt-1">Try searching with different keywords</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-10 bg-olex-light">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="bg-gradient-to-r from-olex-accent to-[#c0392b] rounded-2xl p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div class="text-white">
+                            <span class="text-xs font-bold bg-white/20 px-3 py-1 rounded-full uppercase tracking-wider">WhatsApp Order</span>
+                            <h3 class="text-2xl sm:text-3xl font-black mt-3">ORDER VIA WHATSAPP</h3>
+                            <p class="text-white/80 mt-2 text-sm sm:text-base">Sirf message karein aur apna product ghar baithe mangwayein!</p>
+                        </div>
+                        <a href="https://wa.me/923333782002?text=Hi!%20I%20want%20to%20order%20from%20OLEX" target="_blank" class="inline-flex items-center gap-2 bg-white text-olex-accent font-bold px-8 py-4 rounded-full hover:shadow-xl transition-all hover:scale-105 shrink-0">
+                            <iconify-icon icon="logos:whatsapp-icon" width="24"></iconify-icon>
+                            WhatsApp Now
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-10 bg-white">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-xl sm:text-2xl font-bold text-olex-text text-center mb-8">What Our Customers Say</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="bg-olex-light rounded-2xl p-6">
+                            <div class="flex gap-1 mb-3">
+                                <iconify-icon icon="lucide:star" width="18" class="text-olex-orange"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="18" class="text-olex-orange"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="18" class="text-olex-orange"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="18" class="text-olex-orange"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="18" class="text-olex-orange"></iconify-icon>
+                            </div>
+                            <p class="text-sm text-olex-text leading-relaxed">"Bohat acha quality hai! Delivery bhi time pe aayi. OLEX se phir se zaroor order karunga. Highly recommended!"</p>
+                            <div class="flex items-center gap-3 mt-4">
+                                <div class="w-10 h-10 bg-olex-accent rounded-full flex items-center justify-center text-white font-bold text-sm">A</div>
+                                <div>
+                                    <p class="text-sm font-semibold text-olex-text">Ahmed Khan</p>
+                                    <p class="text-xs text-olex-muted">Lahore</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-olex-light rounded-2xl p-6">
+                            <div class="flex gap-1 mb-3">
+                                <iconify-icon icon="lucide:star" width="18" class="text-olex-orange"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="18" class="text-olex-orange"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="18" class="text-olex-orange"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="18" class="text-olex-orange"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="18" class="text-olex-orange"></iconify-icon>
+                            </div>
+                            <p class="text-sm text-olex-text leading-relaxed">"Prices bohat kam hain compared to market. Original products milte hain. WhatsApp pe order karna bohat easy hai."</p>
+                            <div class="flex items-center gap-3 mt-4">
+                                <div class="w-10 h-10 bg-olex-green rounded-full flex items-center justify-center text-white font-bold text-sm">S</div>
+                                <div>
+                                    <p class="text-sm font-semibold text-olex-text">Sara Ali</p>
+                                    <p class="text-xs text-olex-muted">Karachi</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-olex-light rounded-2xl p-6 sm:col-span-2 lg:col-span-1">
+                            <div class="flex gap-1 mb-3">
+                                <iconify-icon icon="lucide:star" width="18" class="text-olex-orange"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="18" class="text-olex-orange"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="18" class="text-olex-orange"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="18" class="text-olex-orange"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="18" class="text-olex-muted"></iconify-icon>
+                            </div>
+                            <p class="text-sm text-olex-text leading-relaxed">"Shoes ki quality amazing hai. 4 din mein delivery ho gayi. Packing bhi bohat achi thi. Best online store!"</p>
+                            <div class="flex items-center gap-3 mt-4">
+                                <div class="w-10 h-10 bg-olex-orange rounded-full flex items-center justify-center text-black font-bold text-sm">U</div>
+                                <div>
+                                    <p class="text-sm font-semibold text-olex-text">Usman Malik</p>
+                                    <p class="text-xs text-olex-muted">Islamabad</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <div id="page-contact" class="hidden">
+            <section class="py-10 bg-olex-light min-h-screen">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="flex items-center gap-2 text-sm text-olex-muted mb-8">
+                        <a href="#" onclick="showPage('home')" class="hover:text-olex-accent">Home</a>
+                        <iconify-icon icon="lucide:chevron-right" width="14"></iconify-icon>
+                        <span class="text-olex-text font-medium">Contact Us</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div>
+                            <h1 class="text-3xl sm:text-4xl font-black text-olex-text mb-3">Get In Touch</h1>
+                            <p class="text-olex-muted mb-8">Koi bhi sawal ho? Hum yahan hain aapki madad ke liye. WhatsApp ya call karein!</p>
+
+                            <div class="space-y-4 mb-8">
+                                <a href="https://wa.me/923333782002" target="_blank" class="flex items-center gap-4 bg-white p-5 rounded-2xl hover:shadow-lg transition-all group">
+                                    <div class="bg-green-500/10 p-3 rounded-xl group-hover:bg-green-500/20 transition-colors">
+                                        <iconify-icon icon="logos:whatsapp-icon" width="28"></iconify-icon>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-olex-muted uppercase tracking-wider font-medium">WhatsApp</p>
+                                        <p class="text-lg font-bold text-olex-text">0333-3782002</p>
+                                    </div>
+                                    <iconify-icon icon="lucide:arrow-up-right" width="20" class="ml-auto text-olex-muted group-hover:text-olex-accent transition-colors"></iconify-icon>
+                                </a>
+                                <a href="tel:03333782002" class="flex items-center gap-4 bg-white p-5 rounded-2xl hover:shadow-lg transition-all group">
+                                    <div class="bg-olex-accent/10 p-3 rounded-xl group-hover:bg-olex-accent/20 transition-colors">
+                                        <iconify-icon icon="lucide:phone" width="28" class="text-olex-accent"></iconify-icon>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-olex-muted uppercase tracking-wider font-medium">Call Us</p>
+                                        <p class="text-lg font-bold text-olex-text">0333-3782002</p>
+                                    </div>
+                                    <iconify-icon icon="lucide:arrow-up-right" width="20" class="ml-auto text-olex-muted group-hover:text-olex-accent transition-colors"></iconify-icon>
+                                </a>
+                                <div class="flex items-center gap-4 bg-white p-5 rounded-2xl">
+                                    <div class="bg-olex-orange/10 p-3 rounded-xl">
+                                        <iconify-icon icon="lucide:clock" width="28" class="text-olex-orange"></iconify-icon>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-olex-muted uppercase tracking-wider font-medium">Working Hours</p>
+                                        <p class="text-lg font-bold text-olex-text">10 AM - 10 PM</p>
+                                        <p class="text-xs text-olex-muted">Monday - Sunday</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 bg-white p-5 rounded-2xl">
+                                    <div class="bg-blue-500/10 p-3 rounded-xl">
+                                        <iconify-icon icon="lucide:map-pin" width="28" class="text-blue-500"></iconify-icon>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-olex-muted uppercase tracking-wider font-medium">Location</p>
+                                        <p class="text-lg font-bold text-olex-text">Pakistan</p>
+                                        <p class="text-xs text-olex-muted">All Pakistan Delivery</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-olex-text mb-3">Follow Us</p>
+                                <div class="flex gap-3">
+                                    <a href="#" class="w-11 h-11 bg-white rounded-xl flex items-center justify-center hover:bg-olex-accent hover:text-white text-olex-text transition-all shadow-sm">
+                                        <iconify-icon icon="lucide:facebook" width="20"></iconify-icon>
+                                    </a>
+                                    <a href="#" class="w-11 h-11 bg-white rounded-xl flex items-center justify-center hover:bg-olex-accent hover:text-white text-olex-text transition-all shadow-sm">
+                                        <iconify-icon icon="lucide:instagram" width="20"></iconify-icon>
+                                    </a>
+                                    <a href="#" class="w-11 h-11 bg-white rounded-xl flex items-center justify-center hover:bg-olex-accent hover:text-white text-olex-text transition-all shadow-sm">
+                                        <iconify-icon icon="lucide:youtube" width="20"></iconify-icon>
+                                    </a>
+                                    <a href="https://wa.me/923333782002" target="_blank" class="w-11 h-11 bg-white rounded-xl flex items-center justify-center hover:bg-green-500 hover:text-white text-olex-text transition-all shadow-sm">
+                                        <iconify-icon icon="logos:whatsapp-icon" width="20"></iconify-icon>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm">
+                            <h2 class="text-xl font-bold text-olex-text mb-6">Send us a Message</h2>
+                            <form onsubmit="submitContactForm(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-olex-text mb-1">Full Name *</label>
+                                    <input type="text" required placeholder="Apna naam likhein" class="w-full px-4 py-3 border border-olex-border rounded-xl text-sm focus:outline-none focus:border-olex-accent transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-olex-text mb-1">Phone Number *</label>
+                                    <input type="tel" required placeholder="03XX-XXXXXXX" class="w-full px-4 py-3 border border-olex-border rounded-xl text-sm focus:outline-none focus:border-olex-accent transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-olex-text mb-1">City *</label>
+                                    <input type="text" required placeholder="Apna shehr likhein" class="w-full px-4 py-3 border border-olex-border rounded-xl text-sm focus:outline-none focus:border-olex-accent transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-olex-text mb-1">Message *</label>
+                                    <textarea required rows="4" placeholder="Apna sawal ya message likhein..." class="w-full px-4 py-3 border border-olex-border rounded-xl text-sm focus:outline-none focus:border-olex-accent transition-colors resize-none"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-olex-accent hover:bg-olex-accentHover text-white font-semibold py-3 rounded-xl transition-all hover:shadow-lg flex items-center justify-center gap-2">
+                                    <iconify-icon icon="lucide:send" width="18"></iconify-icon>
+                                    Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="page-about" class="hidden">
+            <section class="py-10 bg-olex-light min-h-screen">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="flex items-center gap-2 text-sm text-olex-muted mb-8">
+                        <a href="#" onclick="showPage('home')" class="hover:text-olex-accent">Home</a>
+                        <iconify-icon icon="lucide:chevron-right" width="14"></iconify-icon>
+                        <span class="text-olex-text font-medium">About Us</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 sm:p-10 mb-8">
+                        <div class="max-w-3xl">
+                            <h1 class="text-3xl sm:text-4xl font-black text-olex-text mb-4">About <span class="text-olex-accent">OLEX</span></h1>
+                            <p class="text-olex-text leading-relaxed mb-4">OLEX Pakistan ka leading online shopping platform hai. Hum premium quality products ko affordable prices mein deliver karte hain Poore Pakistan mein.</p>
+                            <p class="text-olex-text leading-relaxed mb-4">Hamari mission hai har customer ko best quality, best price aur best service dena. Hum sirf original products bechte hain aur 100% customer satisfaction ka guarantee dete hain.</p>
+                            <p class="text-olex-text leading-relaxed">OLEX par order karna bohat asaan hai — sirf WhatsApp pe message karein aur apna product ghar baithe mangwayein!</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                        <div class="bg-white rounded-2xl p-6 text-center">
+                            <p class="text-3xl sm:text-4xl font-black text-olex-accent">5K+</p>
+                            <p class="text-sm text-olex-muted mt-1">Happy Customers</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 text-center">
+                            <p class="text-3xl sm:text-4xl font-black text-olex-accent">500+</p>
+                            <p class="text-sm text-olex-muted mt-1">Products</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 text-center">
+                            <p class="text-3xl sm:text-4xl font-black text-olex-accent">100%</p>
+                            <p class="text-sm text-olex-muted mt-1">Original</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 text-center">
+                            <p class="text-3xl sm:text-4xl font-black text-olex-accent">All PK</p>
+                            <p class="text-sm text-olex-muted mt-1">Delivery</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 sm:p-8">
+                        <h2 class="text-xl font-bold text-olex-text mb-6">Why Choose OLEX?</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="flex items-start gap-3">
+                                <div class="bg-olex-accent/10 p-2 rounded-lg mt-0.5">
+                                    <iconify-icon icon="lucide:check-circle" width="20" class="text-olex-accent"></iconify-icon>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-olex-text">100% Original Products</p>
+                                    <p class="text-sm text-olex-muted">Hum sirf genuine products bechte hain</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="bg-olex-green/10 p-2 rounded-lg mt-0.5">
+                                    <iconify-icon icon="lucide:check-circle" width="20" class="text-olex-green"></iconify-icon>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-olex-text">Cash on Delivery</p>
+                                    <p class="text-sm text-olex-muted">Pehle dekhein, phir pay karein</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="bg-olex-orange/10 p-2 rounded-lg mt-0.5">
+                                    <iconify-icon icon="lucide:check-circle" width="20" class="text-olex-orange"></iconify-icon>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-olex-text">Easy Returns</p>
+                                    <p class="text-sm text-olex-muted">7 din mein return kar sakte hain</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="bg-blue-500/10 p-2 rounded-lg mt-0.5">
+                                    <iconify-icon icon="lucide:check-circle" width="20" class="text-blue-500"></iconify-icon>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-olex-text">Fast Delivery</p>
+                                    <p class="text-sm text-olex-muted">3-5 din mein delivery ho jati hai</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="bg-purple-500/10 p-2 rounded-lg mt-0.5">
+                                    <iconify-icon icon="lucide:check-circle" width="20" class="text-purple-500"></iconify-icon>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-olex-text">Best Prices</p>
+                                    <p class="text-sm text-olex-muted">Market se kam prices guaranteed</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="bg-pink-500/10 p-2 rounded-lg mt-0.5">
+                                    <iconify-icon icon="lucide:check-circle" width="20" class="text-pink-500"></iconify-icon>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-olex-text">WhatsApp Support</p>
+                                    <p class="text-sm text-olex-muted">WhatsApp pe 24/7 madad available</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="page-cart" class="hidden">
+            <section class="py-10 bg-olex-light min-h-screen">
+                <div class="max-w-4xl mx-auto px-4">
+                    <div class="flex items-center gap-2 text-sm text-olex-muted mb-8">
+                        <a href="#" onclick="showPage('home')" class="hover:text-olex-accent">Home</a>
+                        <iconify-icon icon="lucide:chevron-right" width="14"></iconify-icon>
+                        <span class="text-olex-text font-medium">Cart</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-black text-olex-text mb-6">
+                        <iconify-icon icon="lucide:shopping-bag" width="28" class="align-middle mr-2 text-olex-accent"></iconify-icon>
+                        Your Cart
+                    </h1>
+                    <div id="cartItems" class="space-y-3">
+                    </div>
+                    <div id="emptyCart" class="bg-white rounded-2xl p-10 text-center">
+                        <iconify-icon icon="lucide:shopping-bag" width="64" class="text-olex-muted mx-auto mb-4"></iconify-icon>
+                        <p class="text-lg font-semibold text-olex-text">Your cart is empty</p>
+                        <p class="text-sm text-olex-muted mt-1">Products add karein aur shopping karein!</p>
+                        <button onclick="showPage('home')" class="mt-4 bg-olex-accent hover:bg-olex-accentHover text-white font-semibold px-6 py-2.5 rounded-full transition-all">
+                            Continue Shopping
+                        </button>
+                    </div>
+                    <div id="cartSummary" class="hidden bg-white rounded-2xl p-6 mt-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-olex-muted">Subtotal</span>
+                            <span class="font-semibold text-olex-text" id="cartSubtotal">Rs. 0</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-olex-muted">Delivery</span>
+                            <span class="font-semibold text-olex-green">FREE</span>
+                        </div>
+                        <div class="border-t border-olex-border pt-3 mt-3 flex justify-between items-center">
+                            <span class="text-lg font-bold text-olex-text">Total</span>
+                            <span class="text-lg font-black text-olex-accent" id="cartTotal">Rs. 0</span>
+                        </div>
+                        <a id="whatsappOrderBtn" href="#" target="_blank" class="mt-4 w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 text-sm">
+                            <iconify-icon icon="logos:whatsapp-icon" width="22"></iconify-icon>
+                            Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <footer class="bg-olex-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 py-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="col-span-2 md:col-span-1">
+                    <div class="bg-olex-accent text-white font-black text-3xl px-4 py-2 rounded-xl inline-block tracking-tighter mb-4">OLEX</div>
+                    <p class="text-gray-400 text-sm leading-relaxed">Pakistan ka apna online shopping store. Premium quality, affordable prices, fast delivery.</p>
+                    <div class="flex gap-3 mt-4">
+                        <a href="#" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-olex-accent transition-colors">
+                            <iconify-icon icon="lucide:facebook" width="18"></iconify-icon>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-olex-accent transition-colors">
+                            <iconify-icon icon="lucide:instagram" width="18"></iconify-icon>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-olex-accent transition-colors">
+                            <iconify-icon icon="lucide:youtube" width="18"></iconify-icon>
+                        </a>
+                        <a href="https://wa.me/923333782002" target="_blank" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-green-500 transition-colors">
+                            <iconify-icon icon="logos:whatsapp-icon" width="18"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm uppercase tracking-wider mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="showPage('home')" class="text-gray-400 text-sm hover:text-olex-accent transition-colors">Home</a></li>
+                        <li><a href="#products" onclick="showPage('home')" class="text-gray-400 text-sm hover:text-olex-accent transition-colors">Products</a></li>
+                        <li><a href="#" onclick="showPage('about')" class="text-gray-400 text-sm hover:text-olex-accent transition-colors">About Us</a></li>
+                        <li><a href="#" onclick="showPage('contact')" class="text-gray-400 text-sm hover:text-olex-accent transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm uppercase tracking-wider mb-4">Categories</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="filterByCategory('tshirts'); showPage('home');" class="text-gray-400 text-sm hover:text-olex-accent transition-colors">T-Shirts</a></li>
+                        <li><a href="#" onclick="filterByCategory('shoes'); showPage('home');" class="text-gray-400 text-sm hover:text-olex-accent transition-colors">Shoes</a></li>
+                        <li><a href="#" onclick="filterByCategory('watches'); showPage('home');" class="text-gray-400 text-sm hover:text-olex-accent transition-colors">Watches</a></li>
+                        <li><a href="#" onclick="filterByCategory('bags'); showPage('home');" class="text-gray-400 text-sm hover:text-olex-accent transition-colors">Bags</a></li>
+                        <li><a href="#" onclick="filterByCategory('perfumes'); showPage('home');" class="text-gray-400 text-sm hover:text-olex-accent transition-colors">Perfumes</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm uppercase tracking-wider mb-4">Contact</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-2 text-gray-400 text-sm">
+                            <iconify-icon icon="lucide:phone" width="16" class="text-olex-accent"></iconify-icon>
+                            0333-3782002
+                        </li>
+                        <li class="flex items-center gap-2 text-gray-400 text-sm">
+                            <iconify-icon icon="lucide:clock" width="16" class="text-olex-accent"></iconify-icon>
+                            10 AM - 10 PM
+                        </li>
+                        <li class="flex items-center gap-2 text-gray-400 text-sm">
+                            <iconify-icon icon="lucide:map-pin" width="16" class="text-olex-accent"></iconify-icon>
+                            All Pakistan
+                        </li>
+                        <li>
+                            <a href="https://wa.me/923333782002" target="_blank" class="inline-flex items-center gap-2 bg-green-500 text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-green-600 transition-colors mt-2">
+                                <iconify-icon icon="logos:whatsapp-icon" width="18"></iconify-icon>
+                                WhatsApp
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p class="text-gray-500 text-xs">© 2025 OLEX Pakistan. All rights reserved.</p>
+                <div class="flex items-center gap-4">
+                    <span class="text-gray-500 text-xs">Payment Methods:</span>
+                    <span class="text-xs bg-white/10 px-2 py-1 rounded text-gray-400">COD</span>
+                    <span class="text-xs bg-white/10 px-2 py-1 rounded text-gray-400">JazzCash</span>
+                    <span class="text-xs bg-white/10 px-2 py-1 rounded text-gray-400">EasyPaisa</span>
+                    <span class="text-xs bg-white/10 px-2 py-1 rounded text-gray-400">Bank Transfer</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toastContainer" class="fixed top-20 right-4 z-[100] space-y-2"></div>
+
+    <a href="https://wa.me/923333782002?text=Hi!%20I%20want%20to%20order%20from%20OLEX" target="_blank" class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg shadow-green-500/30 hover:scale-110 transition-all">
+        <iconify-icon icon="logos:whatsapp-icon" width="28"></iconify-icon>
+    </a>
+      <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        olex: {
+                            dark: '#1a1a2e',
+                            darker: '#16213e',
+                            accent: '#e94560',
+                            accentHover: '#d63851',
+                            light: '#f5f5f5',
+                            card: '#ffffff',
+                            text: '#333333',
+                            muted: '#888888',
+                            border: '#e0e0e0',
+                            green: '#27ae60',
+                            orange: '#f39c12',
+                        }
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script>
+        const products = [
+            { id: 1, name: "Premium Cotton T-Shirt", category: "tshirts", price: 1200, discount: 450, image: "olex-tshirt1", badge: "Best Seller" },
+            { id: 2, name: "Sports Running Shoes", category: "shoes", price: 3500, discount: 1200, image: "olex-shoes1", badge: "Hot" },
+            { id: 3, name: "Luxury Analog Watch", category: "watches", price: 2800, discount: 900, image: "olex-watch1", badge: "New" },
+            { id: 4, name: "Leather Crossbody Bag", category: "bags", price: 2200, discount: 700, image: "olex-bag1", badge: "" },
+            { id: 5, name: "French Perfume 100ml", category: "perfumes", price: 4500, discount: 1800, image: "olex-perfume1", badge: "Premium" },
+            { id: 6, name: "Oversized Hoodie", category: "tshirts", price: 1800, discount: 600, image: "olex-hoodie1", badge: "Trending" },
+            { id: 7, name: "Casual Sneakers White", category: "shoes", price: 2800, discount: 1000, image: "olex-shoes2", badge: "" },
+            { id: 8, name: "Smart Digital Watch", category: "watches", price: 3200, discount: 1400, image: "olex-watch2", badge: "Hot" },
+            { id: 9, name: "Laptop Backpack", category: "bags", price: 2600, discount: 800, image: "olex-bag2", badge: "New" },
+            { id: 10, name: "Attar Perfume 50ml", category: "perfumes", price: 1800, discount: 500, image: "olex-perfume2", badge: "" },
+            { id: 11, name: "Polo T-Shirt Pack of 2", category: "tshirts", price: 2000, discount: 650, image: "olex-polo1", badge: "Deal" },
+            { id: 12, name: "Formal Leather Shoes", category: "shoes", price: 4000, discount: 1500, image: "olex-shoes3", badge: "Premium" },
+            { id: 13, name: "Chronograph Watch", category: "watches", price: 3500, discount: 1100, image: "olex-watch3", badge: "" },
+            { id: 14, name: "Travel Duffle Bag", category: "bags", price: 3000, discount: 1000, image: "olex-bag3", badge: "Hot" },
+            { id: 15, name: "Body Spray Set (3 pcs)", category: "perfumes", price: 2200, discount: 750, image: "olex-perfume3", badge: "Deal" },
+            { id: 16, name: "Printed Casual Shirt", category: "tshirts", price: 1500, discount: 500, image: "olex-shirt1", badge: "" },
+            { id: 17, name: "Joggers Track Pants", category: "tshirts", price: 1600, discount: 550, image: "olex-jogger1", badge: "New" },
+            { id: 18, name: "Canvas Shoes Black", category: "shoes", price: 2200, discount: 800, image: "olex-shoes4", badge: "" },
+            { id: 19, name: "Minimalist Watch Gold", category: "watches", price: 2500, discount: 950, image: "olex-watch4", badge: "Trending" },
+            { id: 20, name: "Wallet + Belt Combo", category: "bags", price: 1800, discount: 600, image: "olex-wallet1", badge: "Deal" },
+        ];
+
+        let cart = [];
+        let currentSlide = 0;
+        let currentCategory = 'all';
+
+        function renderProducts(list) {
+            const grid = document.getElementById('productsGrid');
+            const noResults = document.getElementById('noResults');
+            const countEl = document.getElementById('productCount');
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                noResults.classList.remove('hidden');
+                countEl.textContent = 'No products found';
+                return;
+            }
+
+            noResults.classList.add('hidden');
+            countEl.textContent = `Showing ${list.length} product${list.length !== 1 ? 's' : ''}`;
+
+            grid.innerHTML = list.map((p, i) => {
+                const discountPercent = Math.round((p.discount / p.price) * 100);
+                const salePrice = p.price - p.discount;
+                const staggerClass = `stagger-${(i % 8) + 1}`;
+
+                return `
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm transition-all duration-300 opacity-0 animate-slideUp ${staggerClass}" data-id="${p.id}">
+                    <div class="relative overflow-hidden aspect-square bg-gray-100">
+                        <img src="https://picsum.photos/seed/${p.image}/400/400.jpg" alt="${p.name}" class="product-img w-full h-full object-cover" loading="lazy">
+                        <div class="absolute top-2 left-2 flex flex-col gap-1">
+                            <span class="bg-olex-accent text-white text-[10px] font-bold px-2 py-0.5 rounded-md">${discountPercent}% OFF</span>
+                            ${p.badge ? `<span class="bg-olex-dark text-white text-[10px] font-bold px-2 py-0.5 rounded-md">${p.badge}</span>` : ''}
+                        </div>
+                        <button onclick="addToCart(${p.id})" class="absolute top-2 right-2 bg-white/90 hover:bg-olex-accent hover:text-white text-olex-text w-8 h-8 rounded-full flex items-center justify-center transition-all shadow-sm">
+                            <iconify-icon icon="lucide:shopping-bag" width="15"></iconify-icon>
+                        </button>
+                    </div>
+                    <div class="p-3 sm:p-4">
+                        <p class="text-xs text-olex-muted uppercase tracking-wider mb-1">${p.category}</p>
+                        <h3 class="text-sm font-semibold text-olex-text line-clamp-2 mb-2 leading-snug">${p.name}</h3>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="text-lg font-black text-olex-accent">Rs. ${salePrice.toLocaleString()}</span>
+                            <span class="text-xs text-olex-muted line-through">Rs. ${p.price.toLocaleString()}</span>
+                        </div>
+                        <a href="https://wa.me/923333782002?text=Hi!%20I%20want%20to%20buy%20${encodeURIComponent(p.name)}%20(Rs.${salePrice})" target="_blank" class="block w-full bg-olex-accent hover:bg-olex-accentHover text-white text-sm font-semibold py-2.5 rounded-xl transition-all text-center hover:shadow-md">
+                            <iconify-icon icon="logos:whatsapp-icon" width="16" class="align-middle mr-1"></iconify-icon>
+                            Buy Now
+                        </a>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function filterProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            let filtered = products.filter(p =>
+                (currentCategory === 'all' || p.category === currentCategory) &&
+                p.name.toLowerCase().includes(query)
+            );
+            renderProducts(filtered);
+        }
+
+        function filterByCategory(cat) {
+            currentCategory = cat;
+            document.getElementById('searchInput').value = '';
+            let filtered = cat === 'all' ? products : products.filter(p => p.category === cat);
+            renderProducts(filtered);
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function sortProducts() {
+            const val = document.getElementById('sortSelect').value;
+            let list = currentCategory === 'all' ? [...products] : products.filter(p => p.category === currentCategory);
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            if (query) list = list.filter(p => p.name.toLowerCase().includes(query));
+
+            if (val === 'low-high') list.sort((a, b) => (a.price - a.discount) - (b.price - b.discount));
+            else if (val === 'high-low') list.sort((a, b) => (b.price - b.discount) - (a.price - a.discount));
+            else if (val === 'discount') list.sort((a, b) => (b.discount / b.price) - (a.discount / a.price));
+
+            renderProducts(list);
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const existing = cart.find(c => c.id === id);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartCount();
+            showToast(`${product.name} added to cart!`, 'success');
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(c => c.id !== id);
+            updateCartCount();
+            renderCart();
+        }
+
+        function updateCartCount() {
+            document.getElementById('cartCount').textContent = cart.reduce((sum, c) => sum + c.qty, 0);
+        }
+
+        function renderCart() {
+            const itemsEl = document.getElementById('cartItems');
+            const emptyEl = document.getElementById('emptyCart');
+            const summaryEl = document.getElementById('cartSummary');
+
+            if (cart.length === 0) {
+                itemsEl.innerHTML = '';
+                emptyEl.classList.remove('hidden');
+                summaryEl.classList.add('hidden');
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+            summaryEl.classList.remove('hidden');
+
+            itemsEl.innerHTML = cart.map(c => {
+                const salePrice = c.price - c.discount;
+                return `
+                <div class="bg-white rounded-2xl p-4 flex items-center gap-4 animate-slideDown">
+                    <img src="https://picsum.photos/seed/${c.image}/100/100.jpg" class="w-20 h-20 rounded-xl object-cover" alt="${c.name}">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-sm font-semibold text-olex-text truncate">${c.name}</h4>
+                        <p class="text-xs text-olex-muted uppercase">${c.category}</p>
+                        <div class="flex items-center gap-2 mt-1">
+                            <span class="font-bold text-olex-accent">Rs. ${salePrice.toLocaleString()}</span>
+                            <span class="text-xs text-olex-muted line-through">Rs. ${c.price.toLocaleString()}</span>
+                            <span class="text-xs text-olex-muted">× ${c.qty}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeQty(${c.id}, -1)" class="w-8 h-8 border border-olex-border rounded-lg flex items-center justify-center hover:bg-olex-light transition-colors text-olex-text">
+                            <iconify-icon icon="lucide:minus" width="14"></iconify-icon>
+                        </button>
+                        <span class="text-sm font-bold text-olex-text w-6 text-center">${c.qty}</span>
+                        <button onclick="changeQty(${c.id}, 1)" class="w-8 h-8 border border-olex-border rounded-lg flex items-center justify-center hover:bg-olex-light transition-colors text-olex-text">
+                            <iconify-icon icon="lucide:plus" width="14"></iconify-icon>
+                        </button>
+                        <button onclick="removeFromCart(${c.id})" class="w-8 h-8 text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg flex items-center justify-center transition-colors ml-1">
+                            <iconify-icon icon="lucide:trash-2" width="16"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            const total = cart.reduce((sum, c) => sum + (c.price - c.discount) * c.qty, 0);
+            document.getElementById('cartSubtotal').textContent = `Rs. ${total.toLocaleString()}`;
+            document.getElementById('cartTotal').textContent = `Rs. ${total.toLocaleString()}`;
+
+            let msg = "Hi! I want to order from OLEX:\n\n";
+            cart.forEach(c => {
+                msg += `• ${c.name} (Qty: ${c.qty}) - Rs.${(c.price - c.discount) * c.qty}\n`;
+            });
+            msg += `\nTotal: Rs.${total.toLocaleString()}`;
+            document.getElementById('whatsappOrderBtn').href = `https://wa.me/923333782002?text=${encodeURIComponent(msg)}`;
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(c => c.id === id);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+            }
+            updateCartCount();
+            renderCart();
+        }
+
+        function showPage(page) {
+            document.querySelectorAll('[id^="page-"]').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`page-${page}`).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (page === 'cart') renderCart();
+        }
+
+        function goToSlide(n) {
+            const slides = document.querySelectorAll('.hero-slide');
+            const dots = document.querySelectorAll('.slider-dot');
+            slides.forEach(s => s.style.opacity = '0');
+            dots.forEach(d => { d.classList.remove('bg-white'); d.classList.add('bg-white/40'); });
+            slides[n].style.opacity = '1';
+            dots[n].classList.remove('bg-white/40');
+            dots[n].classList.add('bg-white');
+            currentSlide = n;
+        }
+
+        setInterval(() => {
+            goToSlide((currentSlide + 1) % 3);
+        }, 4500);
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function toggleSearch() {
+            document.getElementById('mobileSearch').classList.toggle('hidden');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-olex-green' : 'bg-olex-accent';
+            const icon = type === 'success' ? 'lucide:check-circle' : 'lucide:info';
+            toast.className = `toast ${bgColor} text-white px-5 py-3 rounded-xl shadow-lg flex items-center gap-2 text-sm font-medium max-w-xs`;
+            toast.innerHTML = `<iconify-icon icon="${icon}" width="18"></iconify-icon>${message}`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+
+        function submitContactForm(e) {
+            e.preventDefault();
+            showToast('Message sent! We will contact you soon.', 'success');
+            e.target.reset();
+        }
+
+        renderProducts(products);
+    </script>
+</body>
+</html>
